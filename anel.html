@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Anel ❤️</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    font-family: 'Segoe UI', sans-serif;
+    background:linear-gradient(135deg,#ff4e8a,#ff9ac6);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+}
+
+.sobre{
+    width:280px;
+    height:180px;
+    background:#ff2e63;
+    border-radius:15px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    font-size:20px;
+    cursor:pointer;
+    box-shadow:0 10px 30px rgba(0,0,0,0.4);
+    text-align:center;
+    padding:15px;
+    animation: latido 1.5s infinite;
+}
+
+@keyframes latido{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.05);}
+    100%{transform:scale(1);}
+}
+
+.carta{
+    display:none;
+    position:absolute;
+    background:white;
+    width:340px;
+    max-height:90vh;
+    overflow-y:auto;
+    padding:20px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 15px 40px rgba(0,0,0,0.4);
+    animation: aparecer 1s ease;
+}
+
+@keyframes aparecer{
+    from{opacity:0; transform:scale(0.7);}
+    to{opacity:1; transform:scale(1);}
+}
+
+h1{ color:#ff2e63; }
+
+p{
+    color:#444;
+    font-size:15px;
+}
+
+img{
+    width:100%;
+    border-radius:15px;
+    margin-top:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+button{
+    margin-top:15px;
+    padding:10px 15px;
+    background:#ff2e63;
+    color:white;
+    border:none;
+    border-radius:15px;
+    cursor:pointer;
+    font-size:15px;
+}
+
+.corazon{
+    position:absolute;
+    font-size:20px;
+    animation: flotar 6s linear infinite;
+}
+
+@keyframes flotar{
+    0%{transform:translateY(100vh);opacity:1;}
+    100%{transform:translateY(-10vh);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="sobre" onclick="abrirCarta()">
+     toca aquí mi niña
+</div>
+
+<div class="carta" id="carta">
+    <h1>Feliz San Valentín ❤️</h1>
+
+    <p>
+        Anel <br><br>
+        Desde que llegaste a mi vida todo es más bonito.
+        Cada risa contigo, cada momento,
+        cada "iiii coca" 
+        es un recuerdo que guardo en mi corazón.
+        <br><br>
+        No quiero un día contigo,
+        quiero todos.
+        <br><br>
+        Te amo muchísimo.<br>
+        — Alberto 
+    </p>
+
+    <img src="foto1.png" alt="Nosotros">
+
+    <button onclick="mensajeFinal()">
+        Presiona aquí 
+    </button>
+</div>
+
+<audio id="musica" src="doma.mp3"></audio>
+
+<script>
+function abrirCarta(){
+    document.querySelector(".sobre").style.display="none";
+    document.getElementById("carta").style.display="block";
+    document.getElementById("musica").play();
+}
+
+function mensajeFinal(){
+    alert("iiii coca ❤️ Siempre tú y yo, Anel");
+}
+
+function crearCorazon(){
+    const corazon=document.createElement("div");
+    corazon.classList.add("corazon");
+    corazon.innerHTML="❤️";
+    corazon.style.left=Math.random()*100+"vw";
+    document.body.appendChild(corazon);
+
+    setTimeout(()=>{corazon.remove();},6000);
+}
+
+setInterval(crearCorazon,500);
+</script>
+
+</body>
+</html>
